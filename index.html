@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cosméticos Luki ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:    #e8506a;
+      --blush:   #f7c5ce;
+      --cream:   #fdf6f0;
+      --nude:    #c9956c;
+      --dark:    #2a1a1f;
+      --muted:   #8c6672;
+      --gold:    #d4a650;
+      --white:   #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253,246,240,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--blush);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--rose);
+      letter-spacing: .03em;
+    }
+    .nav-logo span { font-style: italic; color: var(--nude); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+      text-transform: uppercase; transition: color .25s;
+    }
+    .nav-links a:hover { color: var(--rose); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 92vh;
+      display: flex; align-items: center;
+      overflow: hidden;
+      padding: 0 8vw;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 90% at 70% 40%, #f9dde4 0%, #fdf6f0 60%),
+                  radial-gradient(ellipse 40% 50% at 10% 80%, #f7c5ce55 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-blob {
+      position: absolute; right: -6vw; top: 50%;
+      transform: translateY(-52%);
+      width: min(50vw, 560px); aspect-ratio: 1;
+      background: radial-gradient(circle at 60% 40%, #e8506a22, #f7c5ce55, transparent 70%);
+      border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+      animation: blobmorph 8s ease-in-out infinite;
+    }
+    @keyframes blobmorph {
+      0%,100% { border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%; }
+      50%      { border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%; }
+    }
+    .hero-circle {
+      position: absolute; right: 4vw; top: 50%;
+      transform: translateY(-50%);
+      width: min(42vw, 480px); aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7c5ce 0%, #e8506a 60%, #c9956c 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: min(14vw, 160px);
+      box-shadow: 0 40px 80px #e8506a40;
+      animation: floatCircle 6s ease-in-out infinite;
+    }
+    @keyframes floatCircle {
+      0%,100% { transform: translateY(-50%) translateY(0); }
+      50%      { transform: translateY(-50%) translateY(-18px); }
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 560px; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--blush); color: var(--rose);
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; padding: .35rem 1rem;
+      border-radius: 50px; margin-bottom: 1.4rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.1; color: var(--dark);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 em { color: var(--rose); font-style: italic; }
+    .hero p {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2.2rem; max-width: 420px;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--rose); color: #fff;
+      padding: .9rem 2.2rem; border-radius: 50px;
+      font-weight: 600; font-size: .9rem; letter-spacing: .06em;
+      text-transform: uppercase; text-decoration: none;
+      border: none; cursor: pointer;
+      box-shadow: 0 12px 28px #e8506a50;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 18px 36px #e8506a60; }
+
+    /* ── SECTION TITLES ── */
+    .section { padding: 6rem 6vw; position: relative; z-index: 1; }
+    .section-title {
+      text-align: center; margin-bottom: 3.5rem;
+    }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--dark); margin-bottom: .5rem;
+    }
+    .section-title h2 em { color: var(--rose); font-style: italic; }
+    .section-title p { color: var(--muted); font-size: .95rem; }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--nude));
+      border-radius: 10px; margin: .8rem auto 0;
+    }
+
+    /* ── CATEGORY FILTERS ── */
+    .filters {
+      display: flex; flex-wrap: wrap; gap: .7rem;
+      justify-content: center; margin-bottom: 2.5rem;
+    }
+    .filter-btn {
+      background: transparent; border: 1.5px solid var(--blush);
+      color: var(--muted); padding: .45rem 1.3rem;
+      border-radius: 50px; font-size: .82rem; font-weight: 500;
+      cursor: pointer; transition: all .22s; font-family: 'Jost', sans-serif;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--rose); color: #fff; border-color: var(--rose);
+    }
+
+    /* ── PRODUCT GRID ── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px #00000009;
+      transition: transform .3s, box-shadow .3s;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px #e8506a18; }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      background: var(--rose); color: #fff;
+      font-size: .68rem; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; padding: .25rem .7rem; border-radius: 50px;
+    }
+    .card-img {
+      background: linear-gradient(135deg, var(--blush) 0%, #fce8ed 100%);
+      height: 180px; display: flex; align-items: center; justify-content: center;
+      font-size: 4.5rem; flex-shrink: 0;
+      position: relative; overflow: hidden;
+    }
+    .card-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 30% 30%, #ffffff55, transparent 60%);
+    }
+    .card-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
+    .card-category {
+      font-size: .7rem; font-weight: 600; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--nude); margin-bottom: .4rem;
+    }
+    .card-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--dark); margin-bottom: .5rem;
+      line-height: 1.3;
+    }
+    .card-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; flex: 1; }
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1.1rem; padding-top: .9rem;
+      border-top: 1px solid #f5e8eb;
+    }
+    .card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem; color: var(--rose); font-weight: 700;
+    }
+    .card-price small { font-family: 'Jost', sans-serif; font-size: .7rem; color: var(--muted); font-weight: 400; display: block; }
+    .btn-order {
+      background: var(--rose); color: #fff; border: none;
+      padding: .5rem 1.1rem; border-radius: 50px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-family: 'Jost', sans-serif;
+    }
+    .btn-order:hover { background: #c73d57; transform: scale(1.04); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 999;
+      background: #25d366; color: #fff;
+      width: 62px; height: 62px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 28px #25d36660;
+      text-decoration: none; font-size: 1.9rem;
+      animation: waPulse 2.5s ease-in-out infinite;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.12); }
+    @keyframes waPulse {
+      0%,100% { box-shadow: 0 8px 28px #25d36660; }
+      50%      { box-shadow: 0 8px 40px #25d36690, 0 0 0 10px #25d36618; }
+    }
+
+    /* ── ORDER BANNER ── */
+    .order-banner {
+      background: linear-gradient(135deg, var(--rose) 0%, #c73d57 50%, var(--nude) 100%);
+      border-radius: 24px; padding: 3.5rem 4vw;
+      text-align: center; color: #fff; position: relative; overflow: hidden;
+    }
+    .order-banner::before {
+      content: '✨'; position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      font-size: 6rem; opacity: .08;
+    }
+    .order-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: .8rem;
+    }
+    .order-banner p { opacity: .88; font-size: .95rem; margin-bottom: 2rem; }
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: #fff; color: var(--rose);
+      padding: 1rem 2.6rem; border-radius: 50px;
+      font-weight: 700; font-size: .95rem; letter-spacing: .05em;
+      text-transform: uppercase; text-decoration: none;
+      box-shadow: 0 10px 30px #00000020;
+      transition: transform .25s, box-shadow .25s;
+      border: none; cursor: pointer; font-family: 'Jost', sans-serif;
+    }
+    .btn-wa:hover { transform: translateY(-4px); box-shadow: 0 18px 40px #00000030; }
+    .btn-wa svg { width: 22px; height: 22px; fill: #25d366; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: var(--blush);
+      text-align: center; padding: 2.5rem;
+      font-size: .82rem; letter-spacing: .06em;
+    }
+    footer strong { color: var(--rose); }
+
+    /* ── ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 700px) {
+      nav { padding: 0 4vw; }
+      .nav-links { display: none; }
+      .hero { min-height: 100svh; padding: 4rem 6vw 6rem; }
+      .hero-circle { display: none; }
+      .hero h1 { font-size: 2.4rem; }
+      .section { padding: 4rem 5vw; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Luki <span>Cosméticos</span></div>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#pedido">Pedir</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-circle">💄</div>
+  <div class="hero-content fade-up">
+    <span class="hero-tag">✨ Belleza auténtica · Bolivia</span>
+    <h1>Tu belleza<br/>merece lo <em>mejor</em></h1>
+    <p>Cosméticos de calidad para realzar tu esencia. Labiales, perfumes, bases, rimel y mucho más. ¡Pide desde aquí y recibe en casa!</p>
+    <a href="#productos" class="btn-primary">Ver productos 💅</a>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="section" id="productos">
+  <div class="section-title fade-up">
+    <h2>Nuestros <em>Productos</em></h2>
+    <div class="divider"></div>
+    <p style="margin-top:.8rem">Calidad garantizada · Precios en Bolivianos</p>
+  </div>
+
+  <div class="filters fade-up">
+    <button class="filter-btn active" data-filter="all">Todos</button>
+    <button class="filter-btn" data-filter="labios">Labios</button>
+    <button class="filter-btn" data-filter="ojos">Ojos</button>
+    <button class="filter-btn" data-filter="rostro">Rostro</button>
+    <button class="filter-btn" data-filter="cuidado">Cuidado</button>
+    <button class="filter-btn" data-filter="fragancia">Fragancia</button>
+  </div>
+
+  <div class="products-grid" id="grid"></div>
+</section>
+
+<!-- PEDIDO BANNER -->
+<section class="section" id="pedido">
+  <div class="order-banner fade-up">
+    <h2>¿Lista para pedir? 💬</h2>
+    <p>Envíanos tu pedido por WhatsApp y lo preparamos con amor.<br/>Atención rápida · Envío a domicilio disponible</p>
+    <button class="btn-wa" onclick="sendWhatsApp()">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Pedir por WhatsApp · 74407573
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Cosméticos Luki</strong> · Bolivia 🇧🇴 · Hecho con 💄 y amor</p>
+  <p style="margin-top:.4rem;opacity:.6">WhatsApp: +591 74407573</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float" href="https://wa.me/59174407573?text=Hola%20Luki!%20Quiero%20hacer%20un%20pedido%20😊" target="_blank" title="Pedir por WhatsApp">💬</a>
+
+<script>
+  // ── PRODUCTS DATA ──
+  const products = [
+    { id:1, emoji:'💋', name:'Labial Matte Intenso',     cat:'labios',    price:35,  desc:'Color duradero, acabado mate. Tonos rojos, rosas y nude disponibles.', badge:'Top' },
+    { id:2, emoji:'💄', name:'Labial Cremoso Nude',       cat:'labios',    price:30,  desc:'Fórmula hidratante con pigmentación suave para un look natural.' },
+    { id:3, emoji:'✨', name:'Gloss Transparente',        cat:'labios',    price:28,  desc:'Brillo espejado que hidrata y da volumen. ¡Perfecto para el día!' },
+    { id:4, emoji:'🌸', name:'Gloss Rojo Cereza',         cat:'labios',    price:32,  desc:'Color vibrante con brillo intenso y aroma frutal irresistible.' },
+    { id:5, emoji:'🧴', name:'Vaselina Clásica',          cat:'labios',    price:15,  desc:'Hidrata y protege labios y piel seca. Uso diario recomendado.' },
+    { id:6, emoji:'🌺', name:'Perfume Floral Luki',       cat:'fragancia', price:120, desc:'Fragancia floral con notas de rosa, jazmín y sándalo. 50 ml.', badge:'Nuevo' },
+    { id:7, emoji:'🌙', name:'Perfume Noche Elegante',    cat:'fragancia', price:140, desc:'Aroma amaderado y sensual para ocasiones especiales. 50 ml.' },
+    { id:8, emoji:'💎', name:'Perfume Fresh Femenino',    cat:'fragancia', price:110, desc:'Notas cítricas y frescas perfectas para el día. 50 ml.' },
+    { id:9, emoji:'🎨', name:'Base Líquida Cobertura',    cat:'rostro',    price:65,  desc:'Fórmula de larga duración, nivela el tono de piel. Varios tonos.', badge:'Top' },
+    { id:10,emoji:'🌟', name:'Base en Polvo Compacto',    cat:'rostro',    price:55,  desc:'Control del brillo todo el día, textura suave y uniforme.' },
+    { id:11,emoji:'🦋', name:'Rimel Voluminizador',       cat:'ojos',      price:45,  desc:'Fórmula waterproof, alarga y define las pestañas al máximo.' },
+    { id:12,emoji:'👁️', name:'Delineador Líquido Negro',  cat:'ojos',      price:38,  desc:'Punta de precisión, trazo firme y resistente al agua todo el día.' },
+    { id:13,emoji:'🖤', name:'Delineador en Lápiz',       cat:'ojos',      price:30,  desc:'Fácil de difuminar, ideal para efecto ahumado y look natural.' },
+    { id:14,emoji:'😍', name:'Pestañas Postizas',         cat:'ojos',      price:25,  desc:'Reutilizables, aspecto natural o dramático. Incluye pegamento.' },
+    { id:15,emoji:'🌹', name:'Rubor Coral Vivo',          cat:'rostro',    price:42,  desc:'Pigmentación suave, ilumina las mejillas con un toque saludable.' },
+    { id:16,emoji:'🩷', name:'Rubor Rosa Tenue',          cat:'rostro',    price:42,  desc:'Acabado satinado que aporta frescura y luminosidad natural.' },
+    { id:17,emoji:'🌿', name:'Crema Hidratante Facial',   cat:'cuidado',   price:58,  desc:'Hidratación profunda 24 h. Fórmula ligera con aloe vera.' },
+    { id:18,emoji:'💧', name:'Crema Anti-manchas',        cat:'cuidado',   price:75,  desc:'Vitamina C + niacinamida para un tono de piel más uniforme.' },
+    { id:19,emoji:'🫧', name:'Mascarilla de Arcilla',     cat:'cuidado',   price:50,  desc:'Limpia poros en profundidad, controla brillo y suaviza la piel.', badge:'Nuevo' },
+    { id:20,emoji:'🌸', name:'Mascarilla Hidratante',     cat:'cuidado',   price:48,  desc:'Hoja de seda con hialurónico y colágeno para piel suave y firme.' },
+  ];
+
+  const phoneNumber = '59174407573';
+
+  function buildCard(p) {
+    const div = document.createElement('div');
+    div.className = 'card fade-up';
+    div.dataset.cat = p.cat;
+    div.innerHTML = `
+      ${p.badge ? `<span class="card-badge">${p.badge}</span>` : ''}
+      <div class="card-img">${p.emoji}</div>
+      <div class="card-body">
+        <div class="card-category">${catLabel(p.cat)}</div>
+        <div class="card-name">${p.name}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="card-price">
+            Bs. ${p.price}
+            <small>precio unitario</small>
+          </div>
+          <button class="btn-order" onclick="orderProduct(${p.id})">Pedir 💬</button>
+        </div>
+      </div>`;
+    return div;
+  }
+
+  function catLabel(cat) {
+    return { labios:'Labios', ojos:'Ojos', rostro:'Rostro', cuidado:'Cuidado', fragancia:'Fragancia' }[cat] || cat;
+  }
+
+  function renderGrid(filter = 'all') {
+    const grid = document.getElementById('grid');
+    grid.innerHTML = '';
+    const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+    filtered.forEach((p, i) => {
+      const card = buildCard(p);
+      card.style.transitionDelay = `${i * 0.05}s`;
+      grid.appendChild(card);
+    });
+    // trigger animations
+    requestAnimationFrame(() => {
+      grid.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    });
+  }
+
+  function orderProduct(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const msg = encodeURIComponent(
+      `Hola Luki! 😊 Me interesa pedir:\n\n💄 *${p.name}*\n💰 Precio: Bs. ${p.price}\n\n¿Tienen disponibilidad? ¡Gracias!`
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
+  }
+
+  function sendWhatsApp() {
+    const msg = encodeURIComponent(
+      `Hola Luki! 😊 Me gustaría hacer un pedido de cosméticos. ¿Me pueden ayudar?`
+    );
+    window.open(`https://wa.me/${phoneNumber}?text=${msg}`, '_blank');
+  }
+
+  // ── FILTER BUTTONS ──
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid(btn.dataset.filter);
+    });
+  });
+
+  // ── INTERSECTION OBSERVER (fade-up) ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+
+  function observe() {
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  }
+
+  // ── INIT ──
+  renderGrid();
+  observe();
+  document.querySelectorAll('.fade-up:not(.card)').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
